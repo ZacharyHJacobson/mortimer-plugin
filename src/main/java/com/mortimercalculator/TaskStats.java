@@ -49,7 +49,7 @@ public class TaskStats
                 travel_time = config.rockslugsTravelTime();
                 kills_per_hour = config.rockslugsKPH();
                 superiors_per_heart = 1240;
-                location = MortimerConstants.LOCATION_YNYSDAIL;
+                location = MortimerConstants.LOCATION_FREMENNIK;
                 complete_using = MortimerConstants.WEAPON_BLOWPIPE;
                 break;
             case "Cockatrice":
@@ -81,7 +81,7 @@ public class TaskStats
                 travel_time = config.bloodveldTravelTime();
                 kills_per_hour = config.bloodveldKPH();
                 superiors_per_heart = 896;
-                location = MortimerConstants.LOCATION_MEIYERDITCH;
+                location = MortimerConstants.LOCATION_BUCCANEER;
                 complete_using = MortimerConstants.WEAPON_VENATOR + MortimerConstants.WEAPON_CANNON;
                 break;
             case "Gryphons":

@@ -33,7 +33,7 @@ public class MortimerConstants {
     public static final String LOCATION_MOURNER = "in the Mourner Tunnels";
     public static final String LOCATION_SPIDER = "in the Morytania Spider Cave";
     public static final String LOCATION_SMOKE = "in the Smoke Dungeon";
-    public static final String LOCATION_MEIYERDITCH = "in Meiyerditch Laboratories";
+    public static final String LOCATION_BUCCANEER = "in Buccaneers' Laboratory";
 
     public static final String WEAPON_CANNON = " + Cannon";
     public static final String WEAPON_BLOWPIPE = "Blowpipe";
