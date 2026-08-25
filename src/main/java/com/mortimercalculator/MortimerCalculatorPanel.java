@@ -229,13 +229,23 @@ public class MortimerCalculatorPanel extends PluginPanel
             }
             if(best_rating_index == -1) return;
             Taskbox best_taskbox = taskboxes[best_rating_index];
+            // suggest a block only if a task worth blocking is present and no exceptional task is present
+            if(Integer.parseInt(best_taskbox.ticks_wasted.getText()) > 0)
+            {
+                int best_block_index = chooseBestBlock();
+                if(best_block_index != -1)
+                {
+                    output_box.setText("Choose and block " + taskboxes[best_block_index].getName() + ".");
+                    overlay.setHighlightedTaskIndex(taskboxes[best_block_index].location, Color.RED);
+                    return;
+                }
+            }
             // check if task should be skipped
             if (config.skipSuggestions() && best_taskbox_rating > MortimerConstants.TICKS_PER_HOUR / (config.pointsPerHour() / MortimerConstants.SKIP_COST)) {
                 if(client.getVarbitValue(VarbitID.SLAYER_POINTS) >= MortimerConstants.SKIP_COST)
                 {
                     Taskbox worst_task = chooseWorstTask();
                     if (worst_task != null) {
-                        //!check if block needed
                         output_box.setText("Choose and skip " + worst_task.getName() + ".");
                         overlay.setHighlightedTaskIndex(worst_task.location, Color.YELLOW);
                         return;
@@ -251,6 +261,31 @@ public class MortimerCalculatorPanel extends PluginPanel
             output_box.setText(final_output);
             overlay.setHighlightedTaskIndex(best_rating_index, Color.GREEN);
         }
+    }
+
+    /**
+     * if one of the two worst tasks without increased priority is available, identify it
+     * @return index of what to block, or -1 if nothing should be blocked
+     */
+    private int chooseBestBlock()
+    {
+        int worst_tasks_identified = 0;
+        for(String task_name : MortimerConstants.BLOCK_PRIORITY)
+        {
+            if(new TaskStats(task_name).zero_time == MortimerCalculatorConfig.PriorityComparedToHeart.NO_VALUE)
+            {
+                for(int taskbox_index = 0; taskbox_index < taskboxes.length; taskbox_index++)
+                {
+                    if(task_name.equals(taskboxes[taskbox_index].getName()))
+                    {
+                        return(taskbox_index);
+                    }
+                }
+                worst_tasks_identified++;
+                if (worst_tasks_identified == 2) return -1;
+            }
+        }
+        return -1;
     }
 
     /**
@@ -278,7 +313,7 @@ public class MortimerCalculatorPanel extends PluginPanel
      */
     public class Taskbox
     {
-        int location = 0;   //! use more places
+        int location;   //! use more places
         public JPanel task_box;
         public JLabel ticks_wasted;
         private final JComboBox<String> monster_box;
