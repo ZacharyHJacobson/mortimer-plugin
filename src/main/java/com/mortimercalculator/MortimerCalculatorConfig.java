@@ -111,7 +111,7 @@ public interface MortimerCalculatorConfig extends Config
 			section = advancedSettingsSection,
 			keyName = "blockSuggestions",
 			name = "Blocks",
-			description = "Suggest blocking when one of the worst tasks is suggested"
+			description = "Suggest blocking when no good option is available, but one of the worst tasks is"
 	)
 	default boolean blockSuggestions() { return true; }
 

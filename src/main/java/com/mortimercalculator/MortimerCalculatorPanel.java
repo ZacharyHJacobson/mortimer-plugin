@@ -230,7 +230,7 @@ public class MortimerCalculatorPanel extends PluginPanel
             if(best_rating_index == -1) return;
             Taskbox best_taskbox = taskboxes[best_rating_index];
             // suggest a block only if a task worth blocking is present and no exceptional task is present
-            if(Integer.parseInt(best_taskbox.ticks_wasted.getText()) > 0)
+            if(config.blockSuggestions() && Integer.parseInt(best_taskbox.ticks_wasted.getText()) > 0)
             {
                 int best_block_index = chooseBestBlock();
                 if(best_block_index != -1)
